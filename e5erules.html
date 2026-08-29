@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Experience RP</title>
+<style>
+  :root{
+    --yellow:#e8d84a;
+    --yellow-bright:#f5e75a;
+    --dark:#0a0a06;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Trebuchet MS', 'Segoe UI', sans-serif;
+    background:#000 url('ex.png') center center / cover no-repeat fixed;
+    color:#eee;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg, rgba(5,5,2,0.85) 0%, rgba(5,5,2,0.55) 35%, rgba(5,5,2,0.75) 70%, rgba(5,5,2,0.95) 100%);
+    z-index:0;
+  }
+
+  /* floating yellow particles */
+  .particle{
+    position:fixed;
+    bottom:-20px;
+    width:6px;
+    height:6px;
+    background:radial-gradient(circle, var(--yellow-bright), var(--yellow) 60%, transparent 70%);
+    border-radius:50%;
+    box-shadow:0 0 8px 2px rgba(232,216,74,0.6);
+    opacity:0.8;
+    pointer-events:none;
+    z-index:1;
+    animation-name:floatUp;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:0.9; }
+    90%{ opacity:0.7; }
+    100%{ transform:translateY(-110vh) translateX(20px); opacity:0; }
+  }
+
+  .logo{
+    position:fixed;
+    top:22px;
+    left:28px;
+    z-index:3;
+    width:56px;
+    height:56px;
+    border-radius:10px;
+    box-shadow:0 0 16px rgba(232,216,74,0.45);
+  }
+
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:820px;
+    margin:0 auto;
+    padding:60px 24px 80px;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom:50px;
+  }
+  h1{
+    font-size:clamp(38px, 7vw, 64px);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--yellow-bright);
+    text-shadow:0 0 18px rgba(232,216,74,0.55), 0 0 40px rgba(232,216,74,0.25);
+    font-weight:900;
+  }
+  .subtitle{
+    margin-top:12px;
+    color:#c9c9b8;
+    font-size:15px;
+    letter-spacing:1px;
+  }
+  .divider{
+    width:120px;
+    height:2px;
+    margin:26px auto 0;
+    background:linear-gradient(90deg, transparent, var(--yellow), transparent);
+  }
+
+  .rules-title{
+    text-align:center;
+    color:var(--yellow-bright);
+    font-size:22px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:28px;
+    text-shadow:0 0 10px rgba(232,216,74,0.4);
+  }
+
+  .rules{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+
+  /* ---- burned / abandoned paper card ---- */
+  .rule{
+    position:relative;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    padding:22px 26px 24px 30px;
+    isolation:isolate;
+
+    /* aged, filthy, stained parchment base */
+    background:
+      radial-gradient(ellipse at 10% 85%, rgba(0,0,0,0.6) 0%, transparent 32%),
+      radial-gradient(ellipse at 92% 12%, rgba(0,0,0,0.55) 0%, transparent 30%),
+      radial-gradient(ellipse at 12% 18%, rgba(0,0,0,0.5) 0%, transparent 40%),
+      radial-gradient(ellipse at 88% 82%, rgba(0,0,0,0.45) 0%, transparent 45%),
+      radial-gradient(ellipse at 70% 10%, rgba(60,45,10,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 30% 55%, rgba(55,60,35,0.18) 0%, transparent 38%),
+      radial-gradient(ellipse at 60% 90%, rgba(90,70,30,0.22) 0%, transparent 42%),
+      radial-gradient(ellipse at 45% 30%, rgba(120,105,70,0.08) 0%, transparent 55%),
+      repeating-linear-gradient(115deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 3px, transparent 9px),
+      linear-gradient(155deg, #241d0e 0%, #171204 45%, #100c02 100%);
+
+    box-shadow:
+      inset 0 0 46px rgba(0,0,0,0.75),
+      inset 0 0 4px rgba(0,0,0,0.95),
+      0 10px 22px rgba(0,0,0,0.55);
+
+    clip-path:polygon(
+      1.5% 4%, 6% 0.5%, 22% 2%, 41% 0%, 63% 1.5%, 82% 0%, 96% 3%, 100% 9%,
+      98.5% 24%, 100% 43%, 98% 61%, 100% 78%, 97% 92%, 99% 97%, 88% 100%,
+      70% 98.5%, 52% 100%, 33% 98.5%, 17% 100%, 4% 96.5%, 0% 88%, 2% 70%,
+      0% 52%, 1.5% 34%, 0% 18%
+    );
+
+    transition:transform .25s ease, filter .25s ease;
+  }
+  .rule:nth-child(2){
+    clip-path:polygon(
+      3% 2%, 18% 0%, 38% 1.5%, 58% 0%, 79% 2%, 94% 0.5%, 100% 6%, 98% 20%,
+      100% 37%, 97.5% 55%, 100% 73%, 98% 88%, 100% 96%, 86% 99%, 68% 97.5%,
+      49% 100%, 30% 98%, 12% 100%, 2% 93%, 0% 80%, 1.5% 63%, 0% 46%, 2% 29%, 0% 13%
+    );
+  }
+  .rule:nth-child(3){
+    clip-path:polygon(
+      2% 6%, 15% 1%, 34% 3%, 55% 0%, 76% 2.5%, 92% 0%, 99% 5%, 97% 21%,
+      100% 40%, 98% 58%, 100% 76%, 96% 90%, 100% 98%, 84% 100%, 65% 98%,
+      46% 100%, 27% 97%, 9% 100%, 0% 91%, 2% 74%, 0% 57%, 1.5% 39%, 0% 22%, 1% 12%
+    );
+  }
+  .rule:nth-child(4){
+    clip-path:polygon(
+      4% 3%, 20% 0%, 40% 2%, 60% 0.5%, 80% 2%, 95% 0%, 100% 8%, 98% 25%,
+      100% 42%, 97% 60%, 100% 79%, 98% 93%, 100% 99%, 87% 97%, 69% 100%,
+      50% 98%, 31% 100%, 13% 98%, 1% 94%, 0% 77%, 2% 59%, 0% 41%, 1.5% 24%, 0% 10%
+    );
+  }
+  .rule:nth-child(5){
+    clip-path:polygon(
+      1% 5%, 16% 2%, 36% 0%, 57% 1.5%, 77% 0%, 93% 2%, 100% 7%, 97% 23%,
+      100% 41%, 98% 59%, 100% 77%, 96% 91%, 99% 98%, 85% 100%, 66% 98%,
+      48% 100%, 29% 97%, 10% 100%, 0% 90%, 2% 72%, 0% 54%, 1.5% 37%, 0% 20%, 1% 11%
+    );
+  }
+
+  /* scorched, charred edge ring */
+  .rule::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:inherit;
+    clip-path:inherit;
+    box-shadow:
+      inset 0 0 0 1px rgba(10,7,3,0.95),
+      inset 0 0 18px 7px rgba(0,0,0,0.9),
+      inset 0 0 3px 1px rgba(0,0,0,1);
+    pointer-events:none;
+    z-index:0;
+  }
+  .rule-grain{
+    position:absolute;
+    inset:0;
+    clip-path:inherit;
+    filter:url(#paperGrain);
+    mix-blend-mode:overlay;
+    opacity:0.6;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* fire tracing directly along the torn contour of the card */
+  .fire-contour{
+    position:absolute;
+    inset:-5px;
+    clip-path:inherit;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      conic-gradient(from 0deg,
+        #ff7a1a, #ffcf5c, #ff4d0e, #ffb347, #ff2f00, #ffd166,
+        #ff5b0a, #ffcf5c, #ff7a1a);
+    filter:blur(3.5px) saturate(1.3);
+    opacity:0.85;
+    animation:fireContourSpin 6s linear infinite, fireContourPulse 2.4s ease-in-out infinite;
+  }
+  .rule:nth-child(2) .fire-contour{ animation-duration:5.2s, 2.1s; }
+  .rule:nth-child(3) .fire-contour{ animation-duration:7s, 2.8s; }
+  .rule:nth-child(4) .fire-contour{ animation-duration:5.8s, 2.3s; }
+  .rule:nth-child(5) .fire-contour{ animation-duration:6.5s, 2.6s; }
+
+  @keyframes fireContourSpin{
+    0%{ filter:blur(3.5px) saturate(1.3) hue-rotate(0deg); }
+    100%{ filter:blur(3.5px) saturate(1.3) hue-rotate(18deg); }
+  }
+  @keyframes fireContourPulse{
+    0%,100%{ opacity:0.6; inset:-4px; }
+    50%{ opacity:0.95; inset:-6px; }
+  }
+
+  /* soft smoky ember bleed further out, still flickering */
+  .rule::after{
+    content:"";
+    position:absolute;
+    inset:-14px;
+    clip-path:inherit;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(255,110,20,0.4), transparent 38%),
+      radial-gradient(ellipse at 85% 80%, rgba(255,70,10,0.35), transparent 42%),
+      radial-gradient(ellipse at 50% 100%, rgba(255,140,30,0.28), transparent 46%),
+      transparent;
+    filter:blur(10px);
+    opacity:0.75;
+    pointer-events:none;
+    z-index:-2;
+    animation:emberFlicker 3.2s ease-in-out infinite;
+  }
+  .rule:nth-child(2)::after{ animation-delay:-0.6s; animation-duration:2.8s; }
+  .rule:nth-child(3)::after{ animation-delay:-1.3s; animation-duration:3.6s; }
+  .rule:nth-child(4)::after{ animation-delay:-0.2s; animation-duration:3.1s; }
+  .rule:nth-child(5)::after{ animation-delay:-1.8s; animation-duration:2.6s; }
+
+  @keyframes emberFlicker{
+    0%,100%{ opacity:0.5; filter:blur(10px); }
+    20%{ opacity:0.85; filter:blur(11px); }
+    35%{ opacity:0.4; filter:blur(9px); }
+    50%{ opacity:0.8; filter:blur(12px); }
+    65%{ opacity:0.45; filter:blur(9.5px); }
+    80%{ opacity:0.9; filter:blur(11px); }
+  }
+
+  /* thin glowing ember seams along a couple of torn edges */
+  .rule .ember-seam{
+    position:absolute;
+    pointer-events:none;
+    z-index:1;
+    background:linear-gradient(90deg, transparent, rgba(255,140,40,0.9), rgba(255,90,10,0.6), transparent);
+    filter:blur(1px);
+    box-shadow:0 0 10px 2px rgba(255,110,20,0.6), 0 0 22px 6px rgba(255,70,10,0.25);
+    animation:seamGlow 2.4s ease-in-out infinite;
+  }
+  .rule .ember-seam.top{ top:-1px; left:8%; width:34%; height:2px; }
+  .rule .ember-seam.side{ top:20%; right:-1px; width:2px; height:40%; background:linear-gradient(180deg, transparent, rgba(255,120,30,0.85), transparent); }
+  @keyframes seamGlow{
+    0%,100%{ opacity:0.5; }
+    50%{ opacity:1; }
+  }
+
+  /* rising embers/sparks from the burnt cards */
+  .spark{
+    position:absolute;
+    bottom:0;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:radial-gradient(circle, #fff3c4, #ff8a1e 55%, transparent 75%);
+    box-shadow:0 0 6px 2px rgba(255,120,20,0.8);
+    pointer-events:none;
+    z-index:2;
+    animation-name:sparkRise;
+    animation-timing-function:ease-out;
+    animation-iteration-count:infinite;
+  }
+  @keyframes sparkRise{
+    0%{ transform:translateY(0) translateX(0) scale(1); opacity:0; }
+    15%{ opacity:1; }
+    70%{ opacity:0.8; }
+    100%{ transform:translateY(-70px) translateX(8px) scale(0.3); opacity:0; }
+  }
+
+  .rule:hover{
+    transform:translateY(-2px) rotate(-0.3deg);
+    filter:brightness(1.08);
+  }
+
+  .rule-num{
+    position:relative;
+    z-index:1;
+    flex:0 0 auto;
+    font-family:'Courier New', monospace;
+    font-size:24px;
+    font-weight:900;
+    color:#d9c469;
+    text-shadow:0 0 8px rgba(0,0,0,0.8), 0 0 14px rgba(180,140,30,0.35);
+    min-width:38px;
+    opacity:0.9;
+  }
+  .rule-body{
+    position:relative;
+    z-index:1;
+  }
+  .rule-body h3{
+    color:#e9d878;
+    font-size:16px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    text-shadow:0 1px 2px rgba(0,0,0,0.9);
+  }
+  .rule-body p{
+    color:#b9ad8e;
+    font-size:14px;
+    line-height:1.6;
+    text-shadow:0 1px 1px rgba(0,0,0,0.6);
+  }
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    color:#8a8a78;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  footer span{color:var(--yellow);}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="paperGrain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix"
+      values="0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0.06 0"/>
+  </filter>
+</svg>
+
+<img src="logodis.png" alt="Experience RP Logo" class="logo">
+
+<div class="wrap">
+  <header>
+    <h1>Experience RP</h1>
+    <p class="subtitle">Survive. Adapt. Roleplay with purpose.</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="rules-title">Core Principles</div>
+  <div class="rules">
+    <div class="rule">
+      <div class="fire-contour"></div>
+      <div class="rule-grain"></div>
+      <div class="ember-seam top"></div>
+      <div class="ember-seam side"></div>
+      <div class="rule-num">01</div>
+      <div class="rule-body">
+        <h3>Lore RP</h3>
+        <p>Respect the server's lore, storyline, factions, and world-building. Your character must fit naturally within the universe of Experience RolePlay.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="fire-contour"></div>
+      <div class="rule-grain"></div>
+      <div class="ember-seam top"></div>
+      <div class="ember-seam side"></div>
+      <div class="rule-num">02</div>
+      <div class="rule-body">
+        <h3>Quality RP</h3>
+        <p>Every interaction should contribute to the roleplay. Avoid low-effort, troll, or unrealistic RP that negatively affects the experience of others.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="fire-contour"></div>
+      <div class="rule-grain"></div>
+      <div class="ember-seam top"></div>
+      <div class="ember-seam side"></div>
+      <div class="rule-num">03</div>
+      <div class="rule-body">
+        <h3>Logic RP</h3>
+        <p>Use common sense and realistic decision-making. Your character's actions must make sense within the situation and carry believable consequences.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="fire-contour"></div>
+      <div class="rule-grain"></div>
+      <div class="ember-seam top"></div>
+      <div class="ember-seam side"></div>
+      <div class="rule-num">04</div>
+      <div class="rule-body">
+        <h3>No Metagaming</h3>
+        <p>Do not use information obtained outside of RP to influence your character's decisions, actions, or knowledge in-game.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="fire-contour"></div>
+      <div class="rule-grain"></div>
+      <div class="ember-seam top"></div>
+      <div class="ember-seam side"></div>
+      <div class="rule-num">05</div>
+      <div class="rule-body">
+        <h3>No Exploits</h3>
+        <p>No duping, glitching, hacking, or exploiting bugs. Any discovered exploit must be reported to the staff team immediately.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Experience RP</span> &mdash; Only the prepared survive
+  </footer>
+</div>
+
+<script>
+  const PARTICLE_COUNT = 28;
+  const body = document.body;
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    const duration = 8 + Math.random() * 10;
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = (Math.random() * duration) + 's';
+    const size = 3 + Math.random() * 5;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    body.appendChild(p);
+  }
+
+  // rising embers/sparks from each burnt rule card
+  const ruleCards = document.querySelectorAll('.rule');
+  ruleCards.forEach(card => {
+    const sparkCount = 4 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < sparkCount; i++) {
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = (5 + Math.random() * 90) + '%';
+      const dur = 3 + Math.random() * 2.5;
+      s.style.animationDuration = dur + 's';
+      s.style.animationDelay = (Math.random() * dur) + 's';
+      const sz = 2 + Math.random() * 3;
+      s.style.width = sz + 'px';
+      s.style.height = sz + 'px';
+      card.appendChild(s);
+    }
+  });
+</script>
+
+</body>
+</html>
